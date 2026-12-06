@@ -8,6 +8,7 @@ public class PruebasArboles {
 
     private static int ok = 0;
     private static int fallos = 0;
+    
 
     private static void verificar(boolean condicion, String nombre) {
         if (condicion) {
@@ -38,6 +39,10 @@ public class PruebasArboles {
         verificar(t.cantidad() == 7, "ABB: 7 inserciones");
         verificar(String.join("", t.ids()).equals("bfhmptz"), "ABB: inorden ordenado");
         verificar(t.buscar("h") != null && t.buscar("q") == null, "ABB: buscar presente y ausente");
+        boolean seguroABB;
+        try { seguroABB = t.buscar(null) == null && !t.eliminar(null) && t.cantidad() == 7; }
+        catch (RuntimeException e) { seguroABB = false; }
+        verificar(seguroABB, "ABB: buscar(null) es null y eliminar(null) es false, sin excepcion");
         verificar(excepcion(() -> t.insertar(p("m"))), "ABB: id duplicado lanza excepcion");
         verificar(excepcion(() -> t.insertar(null)), "ABB: insertar(null) lanza excepcion");
 
@@ -86,6 +91,10 @@ public class PruebasArboles {
         for (int i = 1; i <= 7; i++) u.insertar(p(String.valueOf(i)));
         verificar("4".equals(u.raizId()) && u.altura() == 3, "AVL: 1..7 queda perfectamente balanceado (raiz 4, altura 3)");
         verificar(String.join("", u.ids()).equals("1234567"), "AVL: inorden ordenado");
+        boolean seguroAVL;
+        try { seguroAVL = u.buscar(null) == null && !u.eliminar(null) && u.cantidad() == 7; }
+        catch (RuntimeException e) { seguroAVL = false; }
+        verificar(seguroAVL, "AVL: buscar(null) es null y eliminar(null) es false, sin excepcion");
 
         verificar(u.eliminar("1") && u.esAVLValido(), "AVL eliminar hoja sigue valido");
         verificar(u.eliminar("4") && u.esAVLValido() && !u.existe("4"), "AVL eliminar raiz (dos hijos) sigue valido");
