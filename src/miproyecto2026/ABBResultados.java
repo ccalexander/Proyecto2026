@@ -44,6 +44,7 @@ public class ABBResultados {
     }
 
     public Prediccion buscar(String id) {
+        if (id == null) return null;
         NodoArbol actual = raiz;
         while (actual != null) {
             int c = id.compareTo(actual.clave());
@@ -56,7 +57,7 @@ public class ABBResultados {
     public boolean existe(String id) { return buscar(id) != null; }
 
     public boolean eliminar(String id) {
-        if (!existe(id)) return false;
+        if (id == null || !existe(id)) return false;
         raiz = eliminarRec(raiz, id);
         cantidad--;
         return true;

@@ -105,6 +105,7 @@ public class AVLResultados {
     }
 
     public Prediccion buscar(String id) {
+        if (id == null) return null;
         NodoArbol actual = raiz;
         while (actual != null) {
             int c = id.compareTo(actual.clave());
@@ -118,7 +119,7 @@ public class AVLResultados {
 
     /** Post: si existia, deja de existir, cantidad' = cantidad - 1 y sigue siendo AVL. */
     public boolean eliminar(String id) {
-        if (!existe(id)) return false;
+        if (id == null || !existe(id)) return false;
         raiz = eliminarRec(raiz, id);
         cantidad--;
         return true;
