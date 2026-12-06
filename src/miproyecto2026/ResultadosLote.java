@@ -94,9 +94,13 @@ public class ResultadosLote {
 
     /** Histograma: cuantos registros hay por clase (real o predicha), con k clases. O(n + k). */
     public int[] conteoPorClase(int k, boolean usarReal) {
+        if (k <= 0) throw new IllegalArgumentException("k debe ser positivo");
         int[] conteo = new int[k];
         for (int i = 0; i < cantidad; i++) {
             int c = usarReal ? real[i] : pred[i];
+            if (c < 0 || c >= k) {
+                throw new IllegalArgumentException("Clase " + c + " en posicion " + i + " fuera de [0," + k + ")");
+            }
             conteo[c]++;
         }
         return conteo;
