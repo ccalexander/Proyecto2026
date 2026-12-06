@@ -36,16 +36,16 @@ insertar(p : Prediccion)
     Post: existe(p.solicitud.id); cantidad' = cantidad + 1; se mantienen I2 (e I3, I4 en el AVL)
 
 buscar(id : String) -> Prediccion
-    Pre:  id != null
-    Post: retorna la prediccion con ese id, o null si no existe; el indice no cambia
+    Pre:  ninguna
+    Post: si id == null o no existe: retorna null; si no, retorna la prediccion con ese id; el indice no cambia
 
 existe(id : String) -> boolean
     Post: retorna (buscar(id) != null)
 
 eliminar(id : String) -> boolean
-    Pre:  id != null
-    Post: si existia: retorna true, no existe'(id), cantidad' = cantidad - 1
-          si no:      retorna false, A' = A
+    Pre:  ninguna
+    Post: si id != null y existia: retorna true, no existe'(id), cantidad' = cantidad - 1
+          si no:                  retorna false, A' = A
           se mantienen I2 (e I3, I4 en el AVL)
 
 cantidad() -> entero     Post: retorna |A|
@@ -56,7 +56,7 @@ ids() -> String[]        Post: arreglo con todos los ids en orden ascendente
 
 ## Errores controlados
 - `insertar(null)` o `insertar` con id repetido: `IllegalArgumentException`.
-- `buscar` inexistente: `null`. `eliminar` inexistente: `false`.
+- `buscar(null)` o `buscar` inexistente: `null`. `eliminar(null)` o `eliminar` inexistente: `false` (sin excepción).
 
 ## Balanceo del AVL
 Tras cada inserción o eliminación se recalcula la altura de cada nodo del camino

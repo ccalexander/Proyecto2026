@@ -95,12 +95,13 @@ Luego, en NetBeans, ejecutar `MiProyecto2026` (F6). Lee `data/massive_es_train.c
 
 No se usa JUnit: cada archivo es una clase con `main`. Se ejecutan con **Shift+F6** sobre el archivo.
 
-| Archivo | Verifica | Resultado esperado |
-|---|---|---|
-| `PruebasRepositorioMuestras` | Lista enlazada y contrato del TAD | 35 correctas |
-| `PruebasColaPila` | Cola FIFO y pila LIFO | 26 correctas |
-| `PruebasArboles` | ABB, AVL, 4 rotaciones, comparación con `TreeMap`, altura ABB degenerado vs AVL | 37 correctas |
-| `PruebasEvaluacion` | CSV, matriz de confusión, lote y pipeline | 38 correctas |
+| Archivo                      | Verifica                                                                        | Resultado esperado |
+| ---------------------------- | ------------------------------------------------------------------------------- | ------------------ |
+| `PruebasRepositorioMuestras` | Lista enlazada y contrato del TAD                                               | 35 correctas       |
+| `PruebasColaPila`            | Cola FIFO y pila LIFO                                                           | 26 correctas       |
+| `PruebasArboles`             | ABB, AVL, 4 rotaciones, comparación con `TreeMap`, altura ABB degenerado vs AVL | 39 correctas       |
+| `PruebasEvaluacion`          | CSV, matriz de confusión, lote y pipeline                                       | 38 correctas       |
+| `ConsolaInteractica`         | Menu de consultas de resultados que se ejecuta con **Shift+F6**                 | Todas las pruebas  |
 
 ## 7. Datos y splits
 
@@ -124,7 +125,7 @@ Observaciones del pipeline Java sobre el modelo final:
 - Confusiones más frecuentes (intención real → predicha, por número de clase): 2→42 (20 casos), 50→32 (13), 31→18 (11), 12→49 (11), 49→12 (11).
 - Java cuenta 59 clases presentes en los datos de validación; el modelo distingue 60.
 
-Archivos generados: `results/metrics.json`, `results/predictions.csv`, `results/confusion_matrix.csv` (Java), y `results/classification_report.txt` y `results/confusion_matrix.png` (`evaluate_model.py`).
+Archivos generados: `results/metrics.json`, `results/metrics_3epocas.json` (`intento 1, 3 épocas`), `results/predictions.csv`, `results/confusion_matrix.csv` (Java), y `results/classification_report.txt` y `results/confusion_matrix.png` (`evaluate_model.py`).
 
 Antes de usar la muestra mezclada, con las primeras 1000 muestras solo aparecían 34 intenciones y se omitía casi la mitad de `validation`; esos números no son comparables con los de la tabla.
 

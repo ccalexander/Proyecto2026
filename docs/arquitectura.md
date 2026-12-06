@@ -51,11 +51,11 @@ flowchart TD
 
 ## Splits (explicación para la rúbrica)
 
-| Split | Uso | Dónde |
-|---|---|---|
-| `train` (primeras 1000 muestras) | Fine-tuning y repositorio de muestras en Java | `prepare_dataset.py`, `train_model.py` |
-| `validation` | Evaluación y matriz de confusión | `export_predictions.py` |
-| `test` | Reservado, no se toca durante el desarrollo | - |
+| Split                                          | Uso                                           | Dónde                                  |
+| ---------------------------------------------- | --------------------------------------------- | -------------------------------------- |
+| `train` (1000 muestras aleatorias, semilla 42) | Fine-tuning y repositorio de muestras en Java | `prepare_dataset.py`, `train_model.py` |
+| `validation`                                   | Evaluación y matriz de confusión              | `export_predictions.py`                |
+| `test`                                         | Reservado, no se toca durante el desarrollo   | -                                      |
 
 Las muestras de validación nunca se usan para entrenar, por eso las métricas no
 están infladas.
@@ -65,7 +65,8 @@ están infladas.
 ```
 python python/prepare_dataset.py
 python python/preprocess.py
-python python/train_model.py
-python python/export_predictions.py
+python python/train_model.py 8
+python python/export_predictions.py 3000
+python python/evaluate_model.py
 # luego ejecutar MiProyecto2026 en NetBeans (F6)
 ```
