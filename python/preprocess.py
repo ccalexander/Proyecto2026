@@ -1,3 +1,9 @@
+"""
+Construye el arreglo numerico int[] labels (data/labels_array.npy) a partir de
+data/massive_es_train.csv. NO modifica el texto ni el CSV: el modelo
+distilbert-base-multilingual-cased es "cased", y train_model.py y
+export_predictions.py usan el texto original.
+"""
 import pandas as pd
 import numpy as np
 import os
@@ -5,27 +11,23 @@ import os
 print("1. Cargando el dataset CSV...")
 df = pd.read_csv("data/massive_es_train.csv")
 
-# Preprocesamiento básico del texto (minúsculas y limpieza de espacios)
-print("2. Preprocesando textos (utterances)...")
-df["utt"] = df["utt"].astype(str).str.lower().str.strip()
+print("2. Validando muestras (sin modificar el texto)...")
+faltantes = {"utt", "intent"} - set(df.columns)
+if faltantes:
+    raise ValueError(f"Faltan columnas en el CSV: {faltantes}")
+vacias = int((df["utt"].isna() | (df["utt"].astype(str).str.strip() == "")).sum())
+if vacias > 0:
+    print(f"   Aviso: {vacias} muestras con texto vacio")
 
-# Creación de arreglos auxiliares y mapeo de etiquetas (int[] labels)
-print("3. Generando arreglos auxiliares y mapeo de etiquetas...")
+print("3. Generando el arreglo numerico de etiquetas (int[] labels)...")
 unique_intents = df["intent"].unique()
-
-# Diccionarios de conversión
 intent2id = {intent: idx for idx, intent in enumerate(unique_intents)}
-id2intent = {idx: intent for intent, idx in intent2id.items()}
-
-# Convertir la columna de intenciones a un arreglo numérico de enteros (equivalente a int[] labels)
 labels_array = np.array([intent2id[intent] for intent in df["intent"]], dtype=int)
 
-# Mostrar resultados del preprocesamiento
-print(f"-> Total de muestras procesadas: {len(df)}")
-print(f"-> Clases (intents) únicas detectadas: {len(unique_intents)}")
-print(f"-> Primeros 5 elementos del arreglo numérico (int[] labels): {labels_array[:5]}")
+print(f"-> Total de muestras: {len(df)}")
+print(f"-> Clases (intents) unicas: {len(unique_intents)}")
+print(f"-> Primeros 5 elementos de int[] labels: {labels_array[:5]}")
 
-# Guardar los metadatos o el dataset procesado si es necesario
 os.makedirs("data", exist_ok=True)
 np.save("data/labels_array.npy", labels_array)
-print("¡Preprocesamiento completado y arreglo de etiquetas guardado con éxito!")
+print("Arreglo de etiquetas guardado en data/labels_array.npy")
