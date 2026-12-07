@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<!-- saved from url=(0064)file:///C:/Users/ALEX/Downloads/informe_TransformerDS%20(1).html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe Ejecutivo - TransformerDS (Proyecto2026)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 9mm 10mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    color: #18181B;
+    background: #E4E4E7;
+    font-size: 9.2pt;
+    line-height: 1.32;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    max-height: 297mm;
+    margin: 10px auto;
+    background: #FFFFFF;
+    padding: 9mm 10mm;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  @media print {
+    body {
+      background: #FFFFFF;
+    }
+    .page {
+      width: 100%;
+      min-height: auto;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+  }
+  header {
+    border-top: 5px solid #D5002B;
+    border-bottom: 1.5px solid #E4E4E7;
+    padding-top: 6px;
+    padding-bottom: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .title-block h1 {
+    font-size: 19pt;
+    font-weight: 800;
+    color: #D5002B;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .title-block p {
+    font-size: 8.8pt;
+    color: #1D3E83;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .meta-block {
+    text-align: right;
+    font-size: 7.8pt;
+    color: #3F3F46;
+    line-height: 1.35;
+  }
+  .meta-block strong {
+    color: #18181B;
+  }
+  .badge {
+    display: inline-block;
+    background: #FFE9EE;
+    color: #98001D;
+    font-weight: 700;
+    font-size: 7pt;
+    padding: 1.5px 6px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 2px;
+  }
+  section {
+    margin-top: 6px;
+  }
+  h2 {
+    font-size: 9.8pt;
+    font-weight: 800;
+    color: #1D3E83;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-left: 3.5px solid #D5002B;
+    padding-left: 7px;
+    margin-bottom: 5px;
+  }
+  .flow-box {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 6px 8px;
+  }
+  .flow-caption {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.4pt;
+    color: #475569;
+    margin-top: 4px;
+    padding-top: 3px;
+    border-top: 1px dashed #CBD5E1;
+  }
+  .flow-caption span strong {
+    color: #1D3E83;
+  }
+  .pipeline-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .phase-card {
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    padding: 6px 9px;
+    background: #FFFFFF;
+  }
+  .phase-card.p1 { border-top: 3px solid #1D3E83; }
+  .phase-card.p2 { border-top: 3px solid #D5002B; }
+  .phase-card.p3 { border-top: 3px solid #087F5B; }
+  .phase-card.p4 { border-top: 3px solid #B45309; }
+  .phase-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+  }
+  .phase-title {
+    font-weight: 800;
+    font-size: 8.8pt;
+    color: #18181B;
+  }
+  .phase-tag {
+    font-size: 6.8pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #F1F5F9;
+    color: #334155;
+  }
+  .phase-card ul {
+    padding-left: 13px;
+    font-size: 7.9pt;
+    color: #27272A;
+  }
+  .phase-card li {
+    margin-bottom: 2px;
+  }
+  code {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 7.4pt;
+    background: #F4F4F5;
+    padding: 0 3px;
+    border-radius: 2px;
+    color: #18181B;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .kpi {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 5px;
+    padding: 4px 6px;
+    text-align: center;
+  }
+  .kpi .val {
+    display: block;
+    font-size: 11.5pt;
+    font-weight: 800;
+    color: #D5002B;
+    line-height: 1.1;
+  }
+  .kpi .lbl {
+    font-size: 6.9pt;
+    color: #475569;
+    font-weight: 600;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.6pt;
+  }
+  th {
+    background: #1D3E83;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 4px 6px;
+    font-weight: 700;
+  }
+  td {
+    padding: 3.5px 6px;
+    border-bottom: 1px solid #E2E8F0;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td {
+    background: #F8FAFC;
+  }
+  footer {
+    border-top: 1px solid #CBD5E1;
+    padding-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.2pt;
+    color: #52525B;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="title-block">
+      <span class="badge">UTP · Algoritmos y Estructuras de Datos · Proyecto Final</span>
+      <h1>TransformerDS</h1>
+      <p>Clasificador de Intenciones (MASSIVE es-ES) con Estructuras de Datos desde Cero en Java</p>
+    </div>
+    <div class="meta-block">
+      <div><strong>Autor:</strong> Alexander Cayo Canqui (Individual)</div>
+      <div><strong>Track:</strong> Track D · Smart Assistant (60 clases)</div>
+      <div><strong>Modelo:</strong> distilbert-base-multilingual-cased</div>
+      <div><strong>Repo:</strong> github.com/ccalexander/Proyecto2026</div>
+    </div>
+  </header>
+
+  <section>
+    <h2>1. Flujo del Proceso (Arquitectura Híbrida Python ↔ Java)</h2>
+    <div class="flow-box">
+      <svg viewBox="0 0 760 124" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"></path>
+          </marker>
+          <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#D5002B"></path>
+          </marker>
+        </defs>
+
+        <rect x="4" y="6" width="104" height="44" rx="5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"></rect>
+        <text x="56" y="24" font-size="8.5" font-weight="700" text-anchor="middle" fill="#18181B">Dataset MASSIVE</text>
+        <text x="56" y="36" font-size="7.2" text-anchor="middle" fill="#475569">1,000 train / 2,033 val</text>
+
+        <line x1="108" y1="28" x2="126" y2="28" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"></line>
+
+        <rect x="128" y="6" width="122" height="44" rx="5" fill="#FFF1F4" stroke="#D5002B" stroke-width="1.5"></rect>
+        <text x="189" y="24" font-size="8.5" font-weight="700" text-anchor="middle" fill="#98001D">RepositorioMuestras</text>
+        <text x="189" y="36" font-size="7.2" text-anchor="middle" fill="#3F3F46">TAD + Lista Enlazada</text>
+
+        <line x1="250" y1="28" x2="268" y2="28" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"></line>
+
+        <rect x="270" y="6" width="126" height="44" rx="5" fill="#EFF6FF" stroke="#1D3E83" stroke-width="1.5"></rect>
+        <text x="333" y="24" font-size="8.5" font-weight="700" text-anchor="middle" fill="#1D3E83">DistilBERT Fine-Tuning</text>
+        <text x="333" y="36" font-size="7.2" text-anchor="middle" fill="#334155">8 épocas · checkpoint-1000</text>
+
+        <line x1="396" y1="28" x2="414" y2="28" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"></line>
+
+        <rect x="416" y="6" width="104" height="44" rx="5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"></rect>
+        <text x="468" y="24" font-size="8.5" font-weight="700" text-anchor="middle" fill="#18181B">predictions.csv</text>
+        <text x="468" y="36" font-size="7.2" text-anchor="middle" fill="#475569">2,033 inferencias val</text>
+
+        <path d="M 468 50 L 468 62 L 62 62 L 62 72" fill="none" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"></path>
+
+        <rect x="4" y="74" width="116" height="44" rx="5" fill="#FFF1F4" stroke="#D5002B" stroke-width="1.5"></rect>
+        <text x="62" y="92" font-size="8.5" font-weight="700" text-anchor="middle" fill="#98001D">ColaInferencia</text>
+        <text x="62" y="104" font-size="7.2" text-anchor="middle" fill="#3F3F46">Cola FIFO · O(1)</text>
+
+        <line x1="120" y1="96" x2="140" y2="96" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"></line>
+
+        <rect x="142" y="74" width="116" height="44" rx="5" fill="#FFF1F4" stroke="#D5002B" stroke-width="1.5"></rect>
+        <text x="200" y="92" font-size="8.5" font-weight="700" text-anchor="middle" fill="#98001D">PilaHistorial</text>
+        <text x="200" y="104" font-size="7.2" text-anchor="middle" fill="#3F3F46">Pila LIFO · tope id=17167</text>
+
+        <line x1="258" y1="96" x2="278" y2="96" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"></line>
+
+        <rect x="280" y="74" width="132" height="44" rx="5" fill="#FFF1F4" stroke="#D5002B" stroke-width="1.5"></rect>
+        <text x="346" y="92" font-size="8.5" font-weight="700" text-anchor="middle" fill="#98001D">AVLResultados</text>
+        <text x="346" y="104" font-size="7.2" text-anchor="middle" fill="#3F3F46">Índice por ID · h=12 · O(log n)</text>
+
+        <line x1="412" y1="96" x2="432" y2="96" stroke="#475569" stroke-width="1.3" marker-end="url(#arr)"></line>
+
+        <rect x="434" y="74" width="138" height="44" rx="5" fill="#FFF1F4" stroke="#D5002B" stroke-width="1.5"></rect>
+        <text x="503" y="92" font-size="8.5" font-weight="700" text-anchor="middle" fill="#98001D">MatrizConfusion + Lote</text>
+        <text x="503" y="104" font-size="7.2" text-anchor="middle" fill="#3F3F46">int[59][59] + Arreglos 1D</text>
+
+        <line x1="572" y1="96" x2="592" y2="96" stroke="#087F5B" stroke-width="1.4" marker-end="url(#arr)"></line>
+
+        <rect x="594" y="74" width="162" height="44" rx="5" fill="#ECFDF5" stroke="#087F5B" stroke-width="1.5"></rect>
+        <text x="675" y="92" font-size="8.5" font-weight="700" text-anchor="middle" fill="#065F46">Salidas &amp; Consola (Op. 9)</text>
+        <text x="675" y="104" font-size="7.2" text-anchor="middle" fill="#064E3B">confusion_matrix.csv + CLI vivo</text>
+
+        <rect x="540" y="6" width="216" height="44" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="3,2" stroke-width="1.1"></rect>
+        <text x="648" y="23" font-size="8" font-weight="700" text-anchor="middle" fill="#1D3E83">Modo Interactivo en Vivo (Opción 9)</text>
+        <text x="648" y="36" font-size="7.1" text-anchor="middle" fill="#475569">ConsolaInteractiva ↔ predict_cli.py (stdin/stdout)</text>
+        <line x1="675" y1="50" x2="675" y2="72" stroke="#D5002B" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-red)"></line>
+      </svg>
+      <div class="flow-caption">
+        <span><strong>Frontera de diseño:</strong> Python resuelve tensores y pesos del Transformer; Java implementa las 16 clases de estructuras sin colecciones estándar.</span>
+        <span><strong>Integridad:</strong> Split <code>test</code> reservado e intacto.</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Product Pipeline (Ciclo de Ingeniería del Proyecto)</h2>
+    <div class="pipeline-grid">
+      <div class="phase-card p1">
+        <div class="phase-header">
+          <span class="phase-title">1. Brainstorming (Diseño y TADs)</span>
+          <span class="phase-tag">Especificación</span>
+        </div>
+        <ul>
+          <li>Selección del <strong>Track D (MASSIVE es-ES)</strong> por su ajuste natural con colas de comandos, pilas de historial e índices de búsqueda.</li>
+          <li>Definición de contratos formales e informales (<code>docs/tad_*.md</code>) con precondiciones, postcondiciones e invariantes de unicidad y balance.</li>
+          <li>Separación desacoplada Python ↔ Java mediante archivos CSV auditables y reproducibles.</li>
+        </ul>
+      </div>
+
+      <div class="phase-card p2">
+        <div class="phase-header">
+          <span class="phase-title">2. Development (Implementación)</span>
+          <span class="phase-tag">Código Fuente</span>
+        </div>
+        <ul>
+          <li><strong>ML (Python):</strong> Muestra reproducible de 1,000 registros (<code>seed=42</code>) y fine-tuning de <code>distilbert-base-multilingual-cased</code> (8 épocas, lote 8).</li>
+          <li><strong>Estructuras (Java):</strong> 16 clases con nodos propios (<code>Nodo</code>, <code>NodoGenerico&lt;T&gt;</code>, <code>NodoArbol</code>); cero uso de <code>ArrayList</code>, <code>Stack</code>, <code>Queue</code> o <code>TreeMap</code>.</li>
+          <li><strong>Motor en vivo:</strong> Proceso persistente <code>predict_cli.py</code> conectado a <code>ConsolaInteractiva</code> (opción 9).</li>
+        </ul>
+      </div>
+
+      <div class="phase-card p3">
+        <div class="phase-header">
+          <span class="phase-title">3. Testing (Verificación y Auditoría)</span>
+          <span class="phase-tag">138/138 OK</span>
+        </div>
+        <ul>
+          <li><strong>4 suites automatizadas sin JUnit:</strong> <code>RepositorioMuestras</code> (35), <code>ColaPila</code> (26), <code>Arboles</code> (39) y <code>Evaluacion</code> (38) — <strong>0 fallos</strong>.</li>
+          <li><strong>Stress test AVL vs. ABB:</strong> Con 1,000 IDs ordenados, ABB degenera a <strong>altura 1,000</strong> frente a <strong>altura 10</strong> del AVL; validado contra <code>TreeMap</code> en 3,000 operaciones.</li>
+          <li><strong>Auditoría de código:</strong> Eliminación de clases muertas, guardas contra <code>null</code> en árboles y validación de rangos en <code>ResultadosLote</code>.</li>
+        </ul>
+      </div>
+
+      <div class="phase-card p4">
+        <div class="phase-header">
+          <span class="phase-title">4. Launch (Despliegue y Entrega)</span>
+          <span class="phase-tag">Producción</span>
+        </div>
+        <ul>
+          <li><strong>Ejecución batch (<code>MiProyecto2026</code>):</strong> Procesa las 2,033 predicciones de validación y exporta <code>results/confusion_matrix.csv</code>.</li>
+          <li><strong>Consola interactiva (9 opciones):</strong> Consultas en AVL $O(\log n)$, lista $O(n)$, pila LIFO, cola FIFO, métricas por clase y clasificación de frases nuevas.</li>
+          <li><strong>Trazabilidad Git:</strong> Commits atómicos (<code>feat:</code>, <code>fix:</code>, <code>test:</code>, <code>docs:</code>) publicados en GitHub.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Resultados Experimentales y Análisis de Estructuras</h2>
+    <div class="kpi-strip">
+      <div class="kpi"><span class="val">67.83%</span><span class="lbl">Accuracy (vs 47.37% 3 ép.)</span></div>
+      <div class="kpi"><span class="val">0.5377</span><span class="lbl">F1 Macro (60 clases)</span></div>
+      <div class="kpi"><span class="val">12</span><span class="lbl">Altura AVL (n = 2,033)</span></div>
+      <div class="kpi"><span class="val">0.8251</span><span class="lbl">Score Aciertos (vs 0.5656)</span></div>
+      <div class="kpi"><span class="val">138 / 138</span><span class="lbl">Pruebas Unitarias OK</span></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Estructura</th>
+          <th>Clases en Java</th>
+          <th>Rol en el Pipeline</th>
+          <th>Complejidad</th>
+          <th>Evidencia Empírica</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Lista Enlazada</strong></td>
+          <td><code>RepositorioMuestras</code>, <code>Nodo</code></td>
+          <td>Almacena muestras de entrenamiento con IDs únicos</td>
+          <td><code>insertar</code> O(n) · <code>buscar</code> O(n)</td>
+          <td>1,000 muestras cargadas sin duplicados</td>
+        </tr>
+        <tr>
+          <td><strong>Cola FIFO</strong></td>
+          <td><code>ColaInferencia</code>, <code>NodoGenerico</code></td>
+          <td>Encola solicitudes entrantes por orden de llegada</td>
+          <td><code>encolar</code> / <code>desencolar</code> O(1)</td>
+          <td>2,033 solicitudes despachadas (punteros frente/fin)</td>
+        </tr>
+        <tr>
+          <td><strong>Pila LIFO</strong></td>
+          <td><code>PilaHistorial</code>, <code>Prediccion</code></td>
+          <td>Historial reciente de predicciones (tope = última)</td>
+          <td><code>apilar</code> / <code>desapilar</code> O(1)</td>
+          <td>2,033 apiladas; tope verificado en <code>id=17167</code></td>
+        </tr>
+        <tr>
+          <td><strong>Árbol AVL / ABB</strong></td>
+          <td><code>AVLResultados</code>, <code>ABBResultados</code></td>
+          <td>Índice de resultados por ID (4 rotaciones LL/RR/LR/RL)</td>
+          <td><code>buscar</code> / <code>eliminar</code> O(log n)</td>
+          <td>h=12 en 2,033 nodos (<code>esAVLValido() == true</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>Arreglos 1D</strong></td>
+          <td><code>ResultadosLote</code></td>
+          <td>Almacena <code>real[]</code>, <code>pred[]</code> y <code>score[]</code> paralelos</td>
+          <td>Acceso O(1) · Estadísticas O(n)</td>
+          <td>Score prom. 0.7417; 416 casos con score &lt; 0.50</td>
+        </tr>
+        <tr>
+          <td><strong>Matriz 2D</strong></td>
+          <td><code>MatrizConfusion</code></td>
+          <td>Conteo cruzado <code>int[k][k]</code> y métricas por clase</td>
+          <td><code>registrar</code> O(1) · <code>f1Macro</code> O(k²)</td>
+          <td>Paridad exacta Python ↔ Java (59 clases activas)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <span><strong>Reproducción:</strong> <code>prepare_dataset.py</code> → <code>preprocess.py</code> → <code>train_model.py 8</code> → <code>export_predictions.py 3000</code> → <code>MiProyecto2026</code></span>
+    <span>UTP · Arequipa · Diciembre 2026</span>
+  </footer>
+</div>
+
+
+</body></html>
