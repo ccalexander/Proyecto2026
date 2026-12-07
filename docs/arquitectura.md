@@ -48,6 +48,7 @@ flowchart TD
 - **Java** implementa y evalúa las estructuras. Se comunican por archivos CSV:
   `results/predictions.csv` (columnas `id, utt, intent_real, intent_pred, score`).
 - Ventaja: el flujo es reproducible y no depende de que ambos lenguajes corran a la vez.
+- La consola interactiva (opción 9) es la excepción: abre un proceso de Python que carga el modelo una vez y recibe una frase por línea por stdin/stdout.
 
 ## Splits (explicación para la rúbrica)
 
